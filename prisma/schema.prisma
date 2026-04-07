@@ -1,0 +1,161 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  DENTIST
+  RECEPTIONIST
+}
+
+model User {
+  id           String        @id @default(cuid())
+  email        String        @unique
+  name         String
+  passwordHash String
+  role         UserRole
+  isActive     Boolean       @default(true)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  sessions     AuthSession[]
+}
+
+model AuthSession {
+  id          String   @id @default(cuid())
+  tokenHash   String   @unique
+  userId      String
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+  lastSeenAt  DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Patient {
+  id             String        @id @default(cuid())
+  key            String        @unique
+  name           String
+  initials       String
+  gender         String
+  age            String
+  patientId      String        @unique
+  chair          String
+  time           String
+  phone          String
+  email          String
+  location       String
+  flags          String[]
+  reminders      String[]
+  status         String
+  estimate       String
+  insuranceCover String
+  color          Json?
+  visits         Json?
+  plan           Json?
+  billingSummary Json?
+  billingRows    Json?
+  chartDetails   Json?
+  labFiles       Json?
+  clinicalRecords Json?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  appointments   Appointment[]
+  imagingStudies ImagingStudy[]
+  messages       Message[]
+  notes          ClinicalNote[]
+  sessions       Session[]
+}
+
+model ImagingStudy {
+  id               String   @id @default(cuid())
+  patientId        String
+  clinicalRecordId String?
+  orthancStudyId   String?  @unique
+  studyInstanceUid String?  @unique
+  title            String
+  description      String?
+  modality         String   @default("XRAY")
+  mimeType         String?
+  studyDate        String?
+  previewImageUrl  String
+  sourceType       String   @default("UPLOAD")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  patient          Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  @@index([patientId])
+  @@index([clinicalRecordId])
+  @@index([createdAt])
+}
+
+model Appointment {
+  id          String   @id @default(cuid())
+  patientId   String
+  patientName String
+  chair       String
+  type        String
+  procedure   String
+  time        String
+  dateLabel   String
+  height      Int
+  status      String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  patient     Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+}
+
+model Message {
+  id         String   @id @default(cuid())
+  patientId  String?
+  from       String
+  text       String
+  time       String
+  highlight  Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  patient    Patient? @relation(fields: [patientId], references: [id], onDelete: SetNull)
+}
+
+model ClinicalNote {
+  id        String   @id @default(cuid())
+  patientId String
+  title     String
+  body      String
+  dateLabel String
+  tone      String
+  textColor String
+  createdAt DateTime @default(now())
+  patient   Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+}
+
+model Session {
+  id          String         @id @default(cuid())
+  patientId     String
+  patientName   String
+  chair         String
+  startedAt     String
+  endedAt       String?
+  sessionDate   String?
+  clinicianName String?
+  recordId      String?
+  isActive      Boolean       @default(true)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  patient       Patient       @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  events        SessionEvent[]
+}
+
+model SessionEvent {
+  id         String   @id @default(cuid())
+  sessionId   String
+  label       String
+  time        String
+  createdAt   DateTime @default(now())
+  session     Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}

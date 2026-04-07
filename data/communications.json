@@ -1,0 +1,47 @@
+[
+  {
+    "id": "comm-1775515127049-tq2kz2",
+    "patientId": "cmnm3bwwm0000uo2knw6lloau",
+    "patientName": "Kingsley Odera Ani",
+    "channel": "email",
+    "provider": "pending",
+    "recipient": "anikingsleyodera5@gmail.com",
+    "subject": "Appointment reminder",
+    "content": "Hello, this is a reminder from your dental clinic.",
+    "status": "failed",
+    "error": "The gmail.com domain is not verified. Please, add and verify your domain on https://resend.com/domains",
+    "externalId": null,
+    "createdAt": "2026-04-06T22:38:47.049Z",
+    "updatedAt": "2026-04-06T22:38:48.292Z"
+  },
+  {
+    "id": "comm-1775515075548-jzmxv8",
+    "patientId": "cmnm3bwwm0000uo2knw6lloau",
+    "patientName": "Kingsley Odera Ani",
+    "channel": "email",
+    "provider": "pending",
+    "recipient": "anikingsleyodera5@gmail.com",
+    "subject": "Appointment reminder",
+    "content": "Hello, this is a reminder from your dental clinic.",
+    "status": "failed",
+    "error": "The gmail.com domain is not verified. Please, add and verify your domain on https://resend.com/domains",
+    "externalId": null,
+    "createdAt": "2026-04-06T22:37:55.548Z",
+    "updatedAt": "2026-04-06T22:37:58.433Z"
+  },
+  {
+    "id": "comm-1775413475802-kffivn",
+    "patientId": "cmnm3bwwm0000uo2knw6lloau",
+    "patientName": "Kingsley Odera Ani",
+    "channel": "email",
+    "provider": "pending",
+    "recipient": "anikingsleyodera5@gmail.com",
+    "subject": "Appointment reminder",
+    "content": "Hello, this is a reminder from your dental clinic.",
+    "status": "failed",
+    "error": "Email provider is not configured. Set RESEND_API_KEY and RESEND_FROM_EMAIL.",
+    "externalId": null,
+    "createdAt": "2026-04-05T18:24:35.802Z",
+    "updatedAt": "2026-04-05T18:24:35.808Z"
+  }
+]
